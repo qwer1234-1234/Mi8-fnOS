@@ -1,0 +1,10 @@
+# 本地/构建产物
+backup/
+*.zip
+*.001
+*.002
+*.tar.gz
+*.img
+*.img.gz
+__pycache__/
+*.log

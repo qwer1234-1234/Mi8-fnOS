@@ -1,0 +1,36 @@
+小米 8 fnOS V1.0.0 下载与合并说明
+====================================
+
+GitHub 单个 Release 文件上限小于本刷机包体积（约 3.37GB），因此按 K40-fnOS 的做法拆分为两个分卷：
+
+  1) Mi8-fnOS-V1.0.0-flashpkg.zip.001
+  2) Mi8-fnOS-V1.0.0-flashpkg.zip.002
+
+请将两个文件下载到同一个文件夹中，然后合并：
+
+【Windows 命令提示符 / PowerShell】
+  copy /b Mi8-fnOS-V1.0.0-flashpkg.zip.001 + Mi8-fnOS-V1.0.0-flashpkg.zip.002 Mi8-fnOS-V1.0.0-flashpkg.zip
+  或把仓库里的「合并刷机包.bat」与两个分卷放在同一目录，双击运行。
+
+【7-Zip】
+  右键 001 分卷 -> 7-Zip -> 提取到当前文件夹，即可得到完整 zip；或合并后再解压。
+
+【Linux / macOS】
+  cat Mi8-fnOS-V1.0.0-flashpkg.zip.001 Mi8-fnOS-V1.0.0-flashpkg.zip.002 > Mi8-fnOS-V1.0.0-flashpkg.zip
+
+校验（合并后）：
+  大小：3,368,006,040 字节
+  SHA256：2a4cdd8461c56e72994248465f82c44d56031f33ca5ec677cd34fb8e4f984fce
+
+Windows 校验命令：
+  certutil -hashfile Mi8-fnOS-V1.0.0-flashpkg.zip SHA256
+PowerShell：
+  Get-FileHash .\Mi8-fnOS-V1.0.0-flashpkg.zip -Algorithm SHA256
+
+分卷 SHA256（与 SHA256SUMS.txt 一致）：
+  d685f613a1e5de8988495c4cba49775f7f7c495336bcac274bc0bcb830402acc  Mi8-fnOS-V1.0.0-flashpkg.zip.001
+  e068ea82986c8269f9227573462761694ca1c46c3b44710dbd7feb3a58dc0736  Mi8-fnOS-V1.0.0-flashpkg.zip.002
+  97a4c88f5d8905435e64aa0bf2f90987f31b3f7292121ce4b11960d73d4e9efa  Mi8-fnOS-V1.0.0-kernel-source-7.1.13-8.tar.gz
+
+合并并校验通过后解压，双击「安装飞牛.bat」按提示刷机。
+注意：仅适用于小米 8 标准版（dipper），刷机前请仔细阅读 docs/刷机说明.md 并备份重要数据。
